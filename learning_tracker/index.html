@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Learning Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js for Home pie chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                L
+            </div>
+
+            <div class="brand-text">
+
+                <h2>
+                    Learning Dashboard
+                </h2>
+
+                <span>
+                    Consistency over perfection
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <div class="nav-section-title">
+                MAIN
+            </div>
+
+
+            <button class="nav-item active" data-page="home">
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Home
+
+            </button>
+
+
+            <button class="nav-item" data-page="plan">
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                Plan
+
+            </button>
+
+
+            <div class="nav-section-title">
+                TRACK
+            </div>
+
+
+            <button class="nav-item" data-page="progress">
+
+                <span class="nav-icon">
+                    ▦
+                </span>
+
+                Progress
+
+            </button>
+
+
+            <button class="nav-item" data-page="weekends">
+
+                <span class="nav-icon">
+                    ◫
+                </span>
+
+                Weekends
+
+            </button>
+
+
+            <div class="nav-section-title">
+                OTHER
+            </div>
+
+
+            <button class="nav-item" data-page="extra">
+
+                <span class="nav-icon">
+                    +
+                </span>
+
+                Extra Activities
+
+            </button>
+
+
+            <button class="nav-item" data-page="profile">
+
+                <span class="nav-icon">
+                    ○
+                </span>
+
+                My Profile
+
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="consistency-box">
+
+                <div class="consistency-fire">
+                    ●
+                </div>
+
+                <div>
+
+                    <strong id="sidebarStreak">
+                        0 days
+                    </strong>
+
+                    <small>
+                        current consistency
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+     APPLICATION
+===================================================== -->
+
+    <div class="app">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="mobile-menu" id="mobileMenu">
+                    ☰
+                </button>
+
+                <div>
+
+                    <div class="top-kicker">
+                        PERSONAL SYSTEM
+                    </div>
+
+                    <h1 id="pageTitle">
+                        Home
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="date-display">
+
+                <strong id="currentDate">
+                    Loading...
+                </strong>
+
+                <small id="dateStatus">
+                    Loading...
+                </small>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+         HOME
+    ================================================= -->
+
+        <main class="page active-page" id="page-home">
+
+            <section class="home-header">
+
+                <div>
+
+                    <div class="hero-kicker">
+                        BUILDING THE HABIT
+                    </div>
+
+                    <h2>
+                        Do the work. Let the system record it.
+                    </h2>
+
+                    <p>
+                        Your daily plan, progress and recommendations
+                        are connected automatically.
+                    </p>
+
+                </div>
+
+
+                <div class="home-start">
+
+                    <span>
+                        FIRST TRACKING DAY
+                    </span>
+
+                    <strong>
+                        16 August 2026
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- DASHBOARD -->
+
+            <section class="dashboard-grid">
+
+
+                <!-- PIE -->
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-card-header">
+
+                        <span>
+                            OVERALL PROGRESS
+                        </span>
+
+                        <h3>
+                            Your consistency
+                        </h3>
+
+                    </div>
+
+
+                    <div class="pie-wrapper">
+
+                        <canvas id="progressPieChart"></canvas>
+
+                        <div class="pie-center" id="overallPercentage">
+                            0%
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-note">
+                        Based on your four main daily areas.
+                    </div>
+
+                </div>
+
+
+
+                <!-- BREAKDOWN -->
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-card-header">
+
+                        <span>
+                            AREA BREAKDOWN
+                        </span>
+
+                        <h3>
+                            Where you stand
+                        </h3>
+
+                    </div>
+
+
+                    <div class="progress-list">
+
+
+                        <!-- DSA -->
+
+                        <div class="progress-row">
+
+                            <div>
+
+                                <strong>
+                                    DSA
+                                </strong>
+
+                                <small>
+                                    Striver Sheet
+                                </small>
+
+                            </div>
+
+                            <strong id="homeDsaPercent">
+                                0%
+                            </strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <span id="homeDsaBar"></span>
+
+                        </div>
+
+
+
+                        <!-- COMMUNICATION -->
+
+                        <div class="progress-row">
+
+                            <div>
+
+                                <strong>
+                                    Communication
+                                </strong>
+
+                                <small>
+                                    Interview practice
+                                </small>
+
+                            </div>
+
+                            <strong id="homeCommunicationPercent">
+                                0%
+                            </strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <span id="homeCommunicationBar"></span>
+
+                        </div>
+
+
+
+                        <!-- CORE -->
+
+                        <div class="progress-row">
+
+                            <div>
+
+                                <strong>
+                                    Core Subjects
+                                </strong>
+
+                                <small>
+                                    OS / DBMS / CN / System Design
+                                </small>
+
+                            </div>
+
+                            <strong id="homeCorePercent">
+                                0%
+                            </strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <span id="homeCoreBar"></span>
+
+                        </div>
+
+
+
+                        <!-- EXERCISE -->
+
+                        <div class="progress-row">
+
+                            <div>
+
+                                <strong>
+                                    Exercise
+                                </strong>
+
+                                <small>
+                                    Daily consistency
+                                </small>
+
+                            </div>
+
+                            <strong id="homeExercisePercent">
+                                0%
+                            </strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <span id="homeExerciseBar"></span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- RECOMMENDATION -->
+
+            <section class="recommendation-card">
+
+                <div class="recommendation-icon">
+                    !
+                </div>
+
+                <div>
+
+                    <span>
+                        SYSTEM SUGGESTION
+                    </span>
+
+                    <h3 id="recommendationTitle">
+                        Your first tracking day is tomorrow.
+                    </h3>
+
+                    <p id="recommendationText">
+                        Your August 16 plan is ready.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- TODAY -->
+
+            <section class="home-today">
+
+                <div class="today-heading">
+
+                    <span>
+                        TODAY'S PLAN
+                    </span>
+
+                    <h3 id="homePlanDate">
+                        August 16, 2026
+                    </h3>
+
+                </div>
+
+
+                <div class="today-mini-grid">
+
+                    <div>
+
+                        <span>
+                            DSA
+                        </span>
+
+                        <strong id="homeTodayDsa">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            COMMUNICATION
+                        </span>
+
+                        <strong id="homeTodayCommunication">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            CORE
+                        </span>
+
+                        <strong id="homeTodayCore">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            EXERCISE
+                        </span>
+
+                        <strong id="homeTodayExercise">
+                            Exercise
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- MOTIVATION -->
+
+            <section class="motivation">
+
+                <span>
+                    “
+                </span>
+
+                <p id="motivationText">
+                    Your future self is built by what you repeatedly do today.
+                </p>
+
+            </section>
+
+        </main>
+
+
+
+        <!-- =================================================
+         PLAN
+    ================================================= -->
+
+        <main class="page" id="page-plan">
+
+            <div class="plan-page-top">
+
+                <div class="page-heading">
+
+                    <span>
+                        DAILY PLAN
+                    </span>
+
+                    <h2 id="planHeading">
+                        Today's Plan
+                    </h2>
+
+                    <p id="planMessage">
+                        Loading...
+                    </p>
+
+                </div>
+
+
+                <button class="edit-plans-btn" id="editPlansBtn">
+                    ⚙ Edit Plans
+                </button>
+
+            </div>
+
+
+
+            <!-- PLAN EDITOR -->
+
+            <section class="plan-editor" id="planEditor" style="display:none;">
+
+                <div class="plan-editor-header">
+
+                    <div>
+
+                        <span>
+                            CUSTOM PLANS
+                        </span>
+
+                        <h3>
+                            Add future activities
+                        </h3>
+
+                        <p>
+                            Add another recurring area whenever
+                            your priorities change.
+                        </p>
+
+                    </div>
+
+                    <button class="close-editor" id="closePlanEditor">
+                        ×
+                    </button>
+
+                </div>
+
+
+                <div class="custom-plan-form">
+
+                    <input id="newPlanName" type="text" placeholder="Plan name">
+
+                    <input id="newPlanDescription" type="text" placeholder="What should this include?">
+
+                    <button id="addCustomPlan">
+                        + Add Plan
+                    </button>
+
+                </div>
+
+
+                <div class="custom-plan-list" id="customPlanList"></div>
+
+            </section>
+
+
+
+            <!-- CORE DAILY PLANS -->
+
+            <section class="task-grid">
+
+
+                <!-- DSA -->
+
+                <article class="task-card">
+
+                    <div class="task-top">
+
+                        <div class="task-icon">
+                            DS
+                        </div>
+
+                        <span>
+                            DSA
+                        </span>
+
+                        <button class="edit-btn" data-edit="dsa">
+                            Edit
+                        </button>
+
+                    </div>
+
+
+                    <h3 id="dsaTopic">
+                        Loading...
+                    </h3>
+
+
+                    <p>
+                        Follow your Striver Sheet.
+                        Learn the concept and solve problems.
+                    </p>
+
+
+                    <button class="done-btn" id="dsaDone" data-complete="dsa">
+                        ✓ Mark DSA Done
+                    </button>
+
+                </article>
+
+
+
+                <!-- COMMUNICATION -->
+
+                <article class="task-card">
+
+                    <div class="task-top">
+
+                        <div class="task-icon">
+                            CO
+                        </div>
+
+                        <span>
+                            COMMUNICATION
+                        </span>
+
+                        <button class="edit-btn" data-edit="communication">
+                            Edit
+                        </button>
+
+                    </div>
+
+
+                    <h3 id="communicationTopic">
+                        Loading...
+                    </h3>
+
+
+                    <p>
+                        Answer aloud, review your answer,
+                        improve clarity and structure.
+                    </p>
+
+
+                    <button class="done-btn" id="communicationDone" data-complete="communication">
+                        ✓ Mark Communication Done
+                    </button>
+
+                </article>
+
+
+
+                <!-- CORE -->
+
+                <article class="task-card">
+
+                    <div class="task-top">
+
+                        <div class="task-icon">
+                            CS
+                        </div>
+
+                        <span>
+                            CORE SUBJECTS
+                        </span>
+
+                        <button class="edit-btn" data-edit="core">
+                            Edit
+                        </button>
+
+                    </div>
+
+
+                    <h3 id="coreTopic">
+                        Loading...
+                    </h3>
+
+
+                    <p>
+                        Strengthen OS, DBMS, CN and
+                        System Design fundamentals.
+                    </p>
+
+
+                    <button class="done-btn" id="coreDone" data-complete="core">
+                        ✓ Mark Core Done
+                    </button>
+
+                </article>
+
+
+
+                <!-- EXERCISE -->
+
+                <article class="task-card">
+
+                    <div class="task-top">
+
+                        <div class="task-icon">
+                            EX
+                        </div>
+
+                        <span>
+                            EXERCISE
+                        </span>
+
+                        <button class="edit-btn" id="editExercise">
+                            Edit
+                        </button>
+
+                    </div>
+
+
+                    <h3 id="exerciseTopic">
+                        Exercise
+                    </h3>
+
+
+                    <p>
+                        No predefined plan.
+                        Just maintain consistency.
+                    </p>
+
+
+                    <button class="done-btn" id="exerciseDone" data-complete="exercise">
+                        ✓ Mark Exercise Done
+                    </button>
+
+                </article>
+
+            </section>
+
+
+
+            <!-- CUSTOM PLANS -->
+
+            <div class="custom-daily-plans" id="customDailyPlans"></div>
+
+
+
+            <section class="plan-note">
+
+                <strong>
+                    How this works
+                </strong>
+
+                <p>
+                    Complete a plan here and the corresponding
+                    date automatically turns green in its heatmap.
+                    The Home dashboard updates from the same record.
+                </p>
+
+            </section>
+
+        </main>
+
+
+
+        <!-- =================================================
+         PROGRESS
+    ================================================= -->
+
+        <main class="page" id="page-progress">
+
+            <div class="page-heading">
+
+                <span>
+                    PROGRESS
+                </span>
+
+                <h2>
+                    Daily Consistency
+                </h2>
+
+                <p>
+                    Every square represents one date.
+                    Click any trackable date to toggle completion.
+                </p>
+
+            </div>
+
+
+
+            <div class="progress-summary">
+
+                <div>
+
+                    <span>
+                        DSA
+                    </span>
+
+                    <strong id="dsaCount">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        COMMUNICATION
+                    </span>
+
+                    <strong id="communicationCount">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        CORE SUBJECTS
+                    </span>
+
+                    <strong id="coreCount">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        EXERCISE
+                    </span>
+
+                    <strong id="exerciseCount">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DSA -->
+
+            <section class="heatmap-card">
+
+                <div class="heatmap-title">
+
+                    <div>
+
+                        <h3>
+                            DSA
+                        </h3>
+
+                        <p>
+                            Striver Sheet
+                        </p>
+
+                    </div>
+
+                    <div class="legend">
+
+                        <span>
+                            <i class="legend-empty"></i>
+                            Not completed
+                        </span>
+
+                        <span>
+                            <i class="legend-green"></i>
+                            Completed
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="calendar-container">
+
+                    <div id="dsaHeatmap"></div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- COMMUNICATION -->
+
+            <section class="heatmap-card">
+
+                <div class="heatmap-title">
+
+                    <div>
+
+                        <h3>
+                            Communication
+                        </h3>
+
+                        <p>
+                            Interview questions + speaking practice
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="calendar-container">
+
+                    <div id="communicationHeatmap"></div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- CORE -->
+
+            <section class="heatmap-card">
+
+                <div class="heatmap-title">
+
+                    <div>
+
+                        <h3>
+                            Core Subjects
+                        </h3>
+
+                        <p>
+                            OS / DBMS / CN / System Design
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="calendar-container">
+
+                    <div id="coreHeatmap"></div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- EXERCISE -->
+
+            <section class="heatmap-card">
+
+                <div class="heatmap-title">
+
+                    <div>
+
+                        <h3>
+                            Exercise
+                        </h3>
+
+                        <p>
+                            Daily consistency
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="calendar-container">
+
+                    <div id="exerciseHeatmap"></div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+
+        <!-- =================================================
+         WEEKENDS
+    ================================================= -->
+
+        <main class="page" id="page-weekends">
+
+            <div class="page-heading">
+
+                <span>
+                    WEEKENDS
+                </span>
+
+                <h2>
+                    Saturday & Sunday
+                </h2>
+
+                <p>
+                    Plan your weekends dynamically. No fixed
+                    weekly curriculum is forced on you.
+                </p>
+
+            </div>
+
+
+
+            <section class="heatmap-card">
+
+                <div class="heatmap-title">
+
+                    <div>
+
+                        <h3>
+                            Weekend Heatmap
+                        </h3>
+
+                        <p>
+                            Saturday and Sunday
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="calendar-container">
+
+                    <div id="weekendHeatmap"></div>
+
+                </div>
+
+            </section>
+
+
+
+            <section class="weekend-editor">
+
+                <div class="editor-heading">
+
+                    <h3>
+                        Weekend Plans
+                    </h3>
+
+                    <p>
+                        Type whatever you want to focus on for
+                        each Saturday or Sunday.
+                    </p>
+
+                </div>
+
+
+                <div id="weekendPlans"></div>
+
+            </section>
+
+        </main>
+
+
+
+        <!-- =================================================
+         EXTRA
+    ================================================= -->
+
+        <main class="page" id="page-extra">
+
+            <div class="page-heading">
+
+                <span>
+                    EXTRA ACTIVITIES
+                </span>
+
+                <h2>
+                    Other Things
+                </h2>
+
+                <p>
+                    Add activities that don't belong to your
+                    four main daily areas.
+                </p>
+
+            </div>
+
+
+            <button class="add-btn" id="addExtra">
+                + Add Activity
+            </button>
+
+
+            <div class="extra-list" id="extraActivities"></div>
+
+        </main>
+
+
+
+        <!-- =================================================
+         PROFILE
+    ================================================= -->
+
+        <main class="page" id="page-profile">
+
+            <div class="page-heading">
+
+                <span>
+                    PROFILE
+                </span>
+
+                <h2>
+                    My Profile
+                </h2>
+
+                <p>
+                    Keep your dashboard personal.
+                </p>
+
+            </div>
+
+
+            <section class="profile-card">
+
+                <div class="profile-avatar">
+                    YOU
+                </div>
+
+
+                <div class="profile-fields">
+
+
+                    <label>
+
+                        Name
+
+                        <input id="profileName" type="text" placeholder="Your name">
+
+                    </label>
+
+
+                    <label>
+
+                        Branch
+
+                        <input id="profileBranch" type="text" placeholder="CSE / AI & ML">
+
+                    </label>
+
+
+                    <label>
+
+                        Current Year
+
+                        <input id="profileYear" type="text" placeholder="3rd Year">
+
+                    </label>
+
+
+                    <label>
+
+                        Main Goal
+
+                        <input id="profileGoal" type="text" placeholder="Your goal">
+
+                    </label>
+
+                </div>
+
+
+                <button class="save-btn" id="saveProfile">
+                    Save
+                </button>
+
+            </section>
+
+        </main>
+
+
+
+        <footer>
+
+            <span>
+                Personal Learning Dashboard
+            </span>
+
+            <span>
+                2026 — 2028
+            </span>
+
+        </footer>
+
+    </div>
+
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
